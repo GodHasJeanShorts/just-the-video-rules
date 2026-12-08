@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 6,
  "rules": [
   {
    "feature": "hideShorts",
@@ -118,6 +118,114 @@
     }
    ],
    "observed": "2026-11-04, channel pages /@MrBeast and /@TheFilmGuyNetwork (browse); test/payloads/channel-tabs.json"
+  },
+  {
+   "feature": "hideShorts",
+   "prune": [
+    {
+     "renderer": "chipViewModel",
+     "where": [
+      {
+       "path": "tapCommand.innertubeCommand.browseEndpoint.params",
+       "equals": "oggECgIQAQ%3D%3D"
+      },
+      {
+       "path": "selected",
+       "notEquals": true
+      }
+     ]
+    },
+    {
+     "renderer": "chipViewModel",
+     "where": [
+      {
+       "path": "tapCommand.innertubeCommand.browseEndpoint.params",
+       "equals": "wgYCGAE%3D"
+      },
+      {
+       "path": "selected",
+       "notEquals": true
+      }
+     ]
+    }
+   ],
+   "css": [],
+   "observed": "2026-12-08, logged in: /feed/history sectionListRenderer.header.chipBarViewModel (All, Videos, Shorts, Podcasts, Music) and /playlist?list=LL itemSectionRenderer.header.chipBarViewModel (All, Videos, Shorts); no CSS fallback, the chip has no language-free marker in the page; test/payloads/other-pages.json"
+  },
+  {
+   "feature": "hideOtherProducts",
+   "prune": [
+    {
+     "renderer": "richSectionRenderer",
+     "where": {
+      "path": "content.cardViewModel.contentId",
+      "equals": "web-recap-banner-dismissal"
+     }
+    }
+   ],
+   "css": [
+    {
+     "surfaces": [
+      "other"
+     ],
+     "selector": "ytd-browse[page-subtype=\"you\"] ytd-rich-section-renderer:has(yt-card-view-model)"
+    }
+   ],
+   "observed": "2026-12-08, logged in, /feed/you richGridRenderer.contents.0 (card, link /recap, dismiss dialog \"Delete this recap?\"); DOM ytd-rich-section-renderer > yt-card-view-model inside ytd-browse[page-subtype=you]; test/payloads/other-pages.json"
+  },
+  {
+   "feature": "hideOtherProducts",
+   "prune": [
+    {
+     "renderer": "tabRenderer",
+     "where": [
+      {
+       "path": "endpoint.browseEndpoint.params",
+       "equals": "EglwbGF5YWJsZXPyBgUKA9IBAA%3D%3D"
+      },
+      {
+       "path": "selected",
+       "notEquals": true
+      }
+     ]
+    }
+   ],
+   "css": [
+    {
+     "surfaces": [
+      "channel"
+     ],
+     "selector": "yt-tab-shape[tab-title=\"Playables\"]:not([aria-selected=\"true\"])"
+    }
+   ],
+   "observed": "2026-12-08, channel /@veritasium (browse): tab \"Playables\", url /@veritasium/playables; test/payloads/channel-tabs.json"
+  },
+  {
+   "feature": "hideShopping",
+   "prune": [
+    {
+     "renderer": "tabRenderer",
+     "where": [
+      {
+       "path": "endpoint.browseEndpoint.params",
+       "equals": "EgVzdG9yZfIGBAoCGgA%3D"
+      },
+      {
+       "path": "selected",
+       "notEquals": true
+      }
+     ]
+    }
+   ],
+   "css": [
+    {
+     "surfaces": [
+      "channel"
+     ],
+     "selector": "yt-tab-shape[tab-title=\"Store\"]:not([aria-selected=\"true\"])"
+    }
+   ],
+   "observed": "2026-12-08, six channels (browse): tab \"Store\", url /@channel/store; test/payloads/channel-tabs.json"
   },
   {
    "feature": "hideOtherProducts",
